@@ -5,4 +5,3 @@ sudo dkms autoinstall
 sudo dpkg-reconfigure nvidia-driver
 
 echo "reboot now then run nvidia-smi"
-

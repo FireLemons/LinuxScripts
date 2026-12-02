@@ -32,4 +32,3 @@ log info "  set GRUB_TIMEOUT=0 to instantly auto select the default setting"
 log info "  sudo update-grub"
 
 log info "restart the computer when ready"
-

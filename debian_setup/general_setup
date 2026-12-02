@@ -111,4 +111,3 @@ log info "Clean Up"
 sudo apt autoremove
 
 print_keyboard_shortcut_hints
-

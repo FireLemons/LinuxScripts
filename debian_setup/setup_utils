@@ -68,4 +68,3 @@ verify_non_sudo_user () {
 wait_for_user () {
   read -p "Press enter to continue"
 }
-
