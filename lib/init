@@ -1,0 +1,28 @@
+if [[ -z ${REPO_ROOT:-} ]]; then
+  REPO_ROOT=$(git rev-parse --show-toplevel) || {
+    echo "FAIL: Failed to get repo root(required for importing libraries)" >&2
+    exit 1
+  }
+fi
+
+LIB_PATH="$REPO_ROOT/debian_setup/lib"
+source "$LIB_PATH/log"
+
+import() {
+  local name=${1:-}
+
+  if [[ -z $name ]]; then
+    log fail "missing library name"
+    return 2
+  fi
+
+  local path="$LIB_PATH/$name"
+
+  if [[ ! -f $path || ! -r $path ]]; then
+    log fail "failed to find library at $path"
+    log fail "  library is possibly not readable"
+    return 1
+  fi
+
+  source "$path"
+}
