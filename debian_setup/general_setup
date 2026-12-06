@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 # The most portable bash shebang
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+if [[ -z ${REPO_ROOT:-} ]]; then
+  REPO_ROOT=$(git rev-parse --show-toplevel) || {
+    echo "FAIL: Failed to get repo root(required for importing libraries)" >&2
+    exit 1
+  }
+fi
 
-. "$SCRIPT_DIR/../logger"
-. "$SCRIPT_DIR/setup_utils"
+source "$REPO_ROOT/lib/init"
+
+import 'auth'
+import 'config'
+import 'interactive'
+import 'package'
 
 add_ytdlp_to_path () {
   ADD_LOCAL_BIN_TO_PATH_LINE="export PATH=\$PATH:/home/$USER/.local/bin"
@@ -24,6 +33,14 @@ configure_terminal_autocomplete_cycling () {
     echo "# cycle through tab autocomplete options instead of stopping at shared substrings" >> $BASHRC_PATH
     echo "$AUTOCOMPLETE_CYCLING_CONFIGURATION_LINE" >> $BASHRC_PATH
     log info "Configured .bashrc to cycle through autocomplete options"
+  fi
+}
+
+confirm_bashrc_path () {
+  if ! is_user_approved "the bashrc path is: \"$BASHRC_PATH\". Is this correct?"; then
+    log info 'Change the variable then rerun this script'
+    log info 'Exiting'
+    exit 2
   fi
 }
 
@@ -103,6 +120,7 @@ set_vim_as_default_editor () {
 }
 
 verify_non_sudo_user
+confirm_bashrc_path
 configure_terminal_autocomplete_cycling
 install_general_packages
 install_flatpak_general_apps
