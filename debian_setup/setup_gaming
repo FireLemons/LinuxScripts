@@ -2,10 +2,19 @@
 # The most portable bash shebang
 
 # TEST=true # toggle test mode
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-. "$SCRIPT_DIR/../logger"
-. "$SCRIPT_DIR/setup_utils"
+if [[ -z ${REPO_ROOT:-} ]]; then
+  REPO_ROOT=$(git rev-parse --show-toplevel) || {
+    echo "FAIL: Failed to get repo root(required for importing libraries)" >&2
+    exit 1
+  }
+fi
+
+source "$REPO_ROOT/lib/init"
+
+import 'auth'
+import 'interactive'
+import 'package'
 
 verify_non_sudo_user
 
@@ -47,7 +56,7 @@ install_wine () {
   winecfg
 }
 
-install_flatpak_gaming_apps
+install_lutris
 install_steam
 
 if ! is_installed winehq-stable; then
@@ -55,5 +64,5 @@ if ! is_installed winehq-stable; then
   create_gaming_folder_shortcut
 fi
 
-log info "Clean Up"
+log info "Cleaning Up"
 sudo apt autoremove
