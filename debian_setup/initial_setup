@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 # The most portable bash shebang
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+if [[ -z ${REPO_ROOT:-} ]]; then
+  REPO_ROOT=$(git rev-parse --show-toplevel) || {
+    echo "FAIL: Failed to get repo root(required for importing libraries)" >&2
+    exit 1
+  }
+fi
 
-. "$SCRIPT_DIR/../logger"
-. "$SCRIPT_DIR/setup_utils"
+source "$REPO_ROOT/lib/init"
+
+import 'auth'
+import 'graphics'
+import 'interactive'
+import 'package'
 
 verify_non_sudo_user
 
@@ -17,11 +26,14 @@ install_once flatpak
 install_once gnome-software-plugin-flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-if is_user_approved "would you like to install nvidia drivers?"; then
+if has_nvidia_gpu; then
+  log info 'Nvidia card detected. Installing nvidia software.'
+  install_once dkms
   install_once nvidia-driver
+  install_once "linux-headers-$(uname -r | sed 's/^.*+deb[0-9]*-//')"
 fi
 
-log info "Clean Up"
+log info "Cleaning Up"
 sudo apt autoremove
 
 # Describe manual configuration for bypassing the user prompt during boot
