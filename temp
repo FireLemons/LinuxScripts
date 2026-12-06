@@ -1,6 +1,0 @@
-Installing:
-  linux-headers-6.12.117+deb13-amd64
-
-Installing dependencies:
-  linux-headers-6.12.117+deb13-common  linux-kbuild-6.12.117+deb13
-
