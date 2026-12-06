@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # The most portable bash shebang
 
-# TEST=true # toggle test mode
-
 if [[ -z ${REPO_ROOT:-} ]]; then
   REPO_ROOT=$(git rev-parse --show-toplevel) || {
     echo "FAIL: Failed to get repo root(required for importing libraries)" >&2
@@ -30,9 +28,12 @@ install_lutris () {
 }
 
 install_steam () {
-  log info "go to https://store.steampowered.com/about/ and download the installer"
-  log info "  then sudo apt install steam.deb"
-  wait_for_user
+  if is_steam_installed; then
+    log okay 'Steam is already installed'
+  else
+    wget -P ~/Downloads https://cdn.akamai.steamstatic.com/client/installer/steam.deb
+    sudo apt install ~/Downloads/steam.deb
+  fi
 }
 
 install_wine () {
@@ -54,6 +55,10 @@ install_wine () {
 
   log info "Configuring wine"
   winecfg
+}
+
+is_steam_installed () {
+  dpkg-query -W -f='${Status}' steam-launcher 2>/dev/null | grep -q "install ok installed"
 }
 
 install_lutris
