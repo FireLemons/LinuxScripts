@@ -18,24 +18,12 @@ import 'package'
 BASHRC_PATH="/home/$USER/.bashrc"
 
 add_ytdlp_to_path () {
-  ADD_LOCAL_BIN_TO_PATH_LINE="export PATH=\$PATH:/home/$USER/.local/bin"
-  if ! grep -q "$ADD_LOCAL_BIN_TO_PATH_LINE" $BASHRC_PATH; then
-    echo "" >> $BASHRC_PATH
-    echo "# add yt-dlp folder to path" >> $BASHRC_PATH
-    echo "$ADD_LOCAL_BIN_TO_PATH_LINE" >> $BASHRC_PATH
-  fi
+  ensure_line '# add yt-dlp folder to path' "$BASHRC_PATH"
+  ensure_line "export PATH=\$PATH:/home/$USER/.local/bin" "$BASHRC_PATH"
 }
 
 configure_terminal_autocomplete_cycling () {
-  BASHRC_PATH="/home/$USER/.bashrc"
-  AUTOCOMPLETE_CYCLING_CONFIGURATION_LINE="bind TAB:menu-complete"
-
-  if ! grep -q "$AUTOCOMPLETE_CYCLING_CONFIGURATION_LINE" $BASHRC_PATH; then
-    echo "" >> $BASHRC_PATH
-    echo "# cycle through tab autocomplete options instead of stopping at shared substrings" >> $BASHRC_PATH
-    echo "$AUTOCOMPLETE_CYCLING_CONFIGURATION_LINE" >> $BASHRC_PATH
-    log info "Configured .bashrc to cycle through autocomplete options"
-  fi
+  ensure_line 'bind TAB:menu-complete' "$BASHRC_PATH"
 }
 
 confirm_bashrc_path () {
