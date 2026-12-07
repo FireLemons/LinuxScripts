@@ -1,5 +1,0 @@
-#!/bin/bash
-
-sudo apt install dkms "linux-headers-$(uname -r | sed 's/^.*+deb[0-9]*-//')"
-
-echo "reboot now"
