@@ -15,6 +15,8 @@ import 'config'
 import 'interactive'
 import 'package'
 
+BASHRC_PATH="/home/$USER/.bashrc"
+
 add_ytdlp_to_path () {
   ADD_LOCAL_BIN_TO_PATH_LINE="export PATH=\$PATH:/home/$USER/.local/bin"
   if ! grep -q "$ADD_LOCAL_BIN_TO_PATH_LINE" $BASHRC_PATH; then
