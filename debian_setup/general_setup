@@ -94,12 +94,14 @@ install_general_packages () {
   fi
 }
 
-print_keyboard_shortcut_hints () {
-  log info "The following keybinds should be modified"
-  log info "  Go to settings -> keybinds -> navigation"
-  log info "  Hide All Normal Windows -> Super + D"
-  log info "  Switch Windows -> Alt + Tab"
-  log info "    This will unbind Alt + Tab from switching applications"
+load_desktop_settings () {
+  log info 'loading operating system settings'
+
+  if dconf load / < "$REPO_ROOT/debian_setup/settings/desktop-settings.dconf"; then
+    log okay 'desktop settings loaded'
+  else
+    log warn 'failed to load desktop settings from file'
+  fi
 }
 
 set_vim_as_default_editor () {
@@ -118,4 +120,4 @@ install_flatpak_general_apps
 log info "Clean Up"
 sudo apt autoremove
 
-print_keyboard_shortcut_hints
+load_desktop_settings
