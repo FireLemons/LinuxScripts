@@ -1,0 +1,15 @@
+ensure_line () {
+  local line=$1 file=$2
+
+  if [[ -z $file ]]; then
+    echo "usage: ensure_line LINE FILE" >&2
+    return 2
+  fi
+
+  if ! grep -Fxq -e "$line" "$file" 2>/dev/null; then
+    if [[ -s $file && -n $(tail -c1 "$file") ]]; then
+      printf '\n' >> "$file"
+    fi
+    printf '%s\n' "$line" >> "$file"
+  fi
+}
