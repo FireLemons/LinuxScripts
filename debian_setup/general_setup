@@ -12,6 +12,7 @@ source "$REPO_ROOT/lib/init"
 
 import 'auth'
 import 'config'
+import 'file'
 import 'interactive'
 import 'package'
 
@@ -106,8 +107,14 @@ load_desktop_settings () {
 
 set_vim_as_default_editor () {
   log info "Configuring vim as the default editor"
-  log warn "Pick vim.basic not vim.tiny"
-  sudo update-alternatives --config editor
+
+  if does_file_exist /usr/bin/vim.basic; then
+    sudo update-alternatives --set editor /usr/bin/vim.basic
+  else
+    log warn 'Failed to set vim as the default editor system wide'
+    log info '  run "sudo update-alternatives --config editor" to manually set it'
+  fi
+
   git config --global core.editor vim
 }
 
