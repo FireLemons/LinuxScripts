@@ -8,9 +8,13 @@ ensure_line () {
   fi
 
   if ! grep -Fxq -e "$line" "$file" 2>/dev/null; then
+    log info "adding config line to $file"
+
     if [[ -s $file && -n $(tail -c1 "$file") ]]; then
       printf '\n' >> "$file"
     fi
     printf '%s\n' "$line" >> "$file"
+  else
+    log okay "$file already contains line: \"$line\""
   fi
 }
