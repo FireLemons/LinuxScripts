@@ -1,0 +1,8 @@
+does_file_exist () {
+  if [[ -z $1 ]]; then
+    log fail "usage: does_file_exist /path/to/myfile"
+    return 2
+  fi
+
+  [[ -f $1 ]]
+}
