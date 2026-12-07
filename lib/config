@@ -2,7 +2,8 @@ ensure_line () {
   local line=$1 file=$2
 
   if [[ -z $file ]]; then
-    echo "usage: ensure_line LINE FILE" >&2
+    log fail 'Insufficiant arguments for ensure_line'
+    log info "usage: ensure_line 'line of text' 'path/to/file'"
     return 2
   fi
 
