@@ -23,6 +23,11 @@ add_ytdlp_to_path () {
   ensure_line "export PATH=\$PATH:/home/$USER/.local/bin" "$BASHRC_PATH"
 }
 
+configure_operating_system_settings () {
+  set_up_gnome_extensions
+  load_desktop_settings
+}
+
 configure_terminal_autocomplete_cycling () {
   ensure_line 'bind TAB:menu-complete' "$BASHRC_PATH"
 }
@@ -118,6 +123,19 @@ set_vim_as_default_editor () {
   git config --global core.editor vim
 }
 
+set_up_gnome_extensions () {
+  log info 'Setting up gnome extensions'
+
+  install_once gnome-shell-extension-manager
+
+  log info 'Find the following extensions in the browser:'
+  log info '  AppIndicator and KStatusNotifierItem Support'
+  log info '  Dash to Dock'
+  log info '  No "Window is ready"'
+
+  log info 'After installing them, log out and back in again to reset the UI'
+}
+
 verify_non_sudo_user
 confirm_bashrc_path
 configure_terminal_autocomplete_cycling
@@ -127,4 +145,4 @@ install_flatpak_general_apps
 log info "Clean Up"
 sudo apt autoremove
 
-load_desktop_settings
+configure_operating_system_settings
