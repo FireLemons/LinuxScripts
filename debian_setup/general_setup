@@ -32,6 +32,12 @@ configure_terminal_autocomplete_cycling () {
   ensure_line 'bind TAB:menu-complete' "$BASHRC_PATH"
 }
 
+configure_vim () {
+  log info 'Making .vimrc'
+
+  cp "$REPO_ROOT/.vimrc" ~/
+}
+
 confirm_bashrc_path () {
   if ! is_user_approved "the bashrc path is: \"$BASHRC_PATH\". Is this correct?"; then
     log info 'Change the variable then rerun this script'
@@ -139,6 +145,7 @@ set_up_gnome_extensions () {
 verify_non_sudo_user
 confirm_bashrc_path
 configure_terminal_autocomplete_cycling
+configure_vim
 install_general_packages
 install_flatpak_general_apps
 
